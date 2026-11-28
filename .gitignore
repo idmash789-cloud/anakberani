@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+.DS_Store
+
+.env
+.env.*
+.dev.vars.*
+*.log
+.test-state/
+
+*.cpuprofile
+
+worker-configuration.d.ts
