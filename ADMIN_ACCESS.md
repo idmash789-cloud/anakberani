@@ -65,4 +65,4 @@ Akses yang dicabut tetap menyimpan record dan data latihan anak.
 
 ## Catatan
 
-Admin Access Manager saat ini mengelola entitlement. Integrasi aktivasi akun berbayar/Scalev dapat menggunakan tabel yang sama pada tahap berikutnya. Registrasi pembeli memerlukan entitlement aktif.
+Admin Access Manager saat ini mengelola entitlement. Integrasi aktivasi akun berbayar/Scalev dapat menggunakan tabel yang sama pada tahap berikutnya. Versi techo membuat akun langsung dari formulir aktivasi tanpa memeriksa entitlement. Panel ini mengelola daftar akses lama, bukan daftar akun pengguna atau sesi login.

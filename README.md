@@ -10,7 +10,7 @@ Versi ini disiapkan di repository [idmash789-cloud/anakberani](https://github.co
 
 ## Fitur
 
-- Registrasi/login email dan password, session cookie Secure + HttpOnly + SameSite=Lax, masa berlaku 30 hari, logout dan pembatasan percobaan login.
+- Form aktivasi membuat akun langsung di D1 tanpa persetujuan admin. Login memakai email dan password, session cookie Secure + HttpOnly + SameSite=Lax, masa berlaku 30 hari, logout dan pembatasan percobaan login.
 - Password PBKDF2-SHA256 dengan salt acak. Hash lama dari starter diupgrade setelah login berhasil. Token sesi disimpan sebagai hash SHA-256.
 - Multi-profil anak, mode anak/orang tua, delapan materi akademi.
 - Program 30 hari: materi, tujuan, skenario, checklist praktik, pendampingan orang tua, refleksi, draf, XP dan skill. Server menolak penyelesaian jika syarat belum lengkap.
