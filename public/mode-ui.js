@@ -9,25 +9,11 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
-  function modeChooser(compact=false){
-    const childActive=S.mode==='child';
-    return `<div class="mode-chooser ${compact?'compact':''}">
-      <div class="mode-chooser-head">
-        <strong>Siapa yang sedang menggunakan?</strong>
-        <span>Pilih tampilan yang sesuai</span>
-      </div>
-      <div class="mode-choice-grid">
-        <button class="mode-choice child ${childActive?'active':''}" onclick="setAnakBeraniMode('child')" type="button">
-          <span class="mode-choice-icon">👦</span>
-          <span class="mode-choice-copy"><b>Mode Anak</b><small>Latihan, simulasi, check-in, dan program 30 hari</small></span>
-          <span class="mode-choice-state">${childActive?'✓ Sedang aktif':'Pilih'}</span>
-        </button>
-        <button class="mode-choice parent ${!childActive?'active':''}" onclick="setAnakBeraniMode('parent')" type="button">
-          <span class="mode-choice-icon">👨‍👩‍👦</span>
-          <span class="mode-choice-copy"><b>Mode Orang Tua</b><small>Pantau progress, kejadian, dan pendampingan anak</small></span>
-          <span class="mode-choice-state">${!childActive?'✓ Sedang aktif':'Pilih'}</span>
-        </button>
-      </div>
+  function modeChooser(){
+    return `<div class="mode-chooser" role="group" aria-label="Mode penggunaan">
+      ${[['parent','Orang Tua'],['child','Anak']].map(([mode,label])=>
+        `<button type="button" aria-pressed="${S.mode===mode}" onclick="setAnakBeraniMode('${mode}')">${label}</button>`
+      ).join('')}
     </div>`;
   }
 
@@ -36,11 +22,12 @@
 
   window.sidebar=function(){
     return `<aside class="sidebar">
-      <div class="brand"><div class="brandmark">🛡️</div>AnakBerani</div>
-      <div class="tagline">Berani Aman, Lawan Bully<br>${S.mode==='child'?'Tempat latihan supaya kamu lebih tenang, tegas, dan berani menjaga diri.':'Dashboard orang tua untuk mendampingi, memantau, dan melatih keberanian anak secara aman.'}</div>
-      ${modeChooser(true)}
-      <div class="navlist">${currentNavs().map(n=>`<button class="navbtn ${S.page===n[0]?'active':''}" onclick="go('${n[0]}')"><span class="ico">${n[1]}</span>${n[2]}</button>`).join('')}</div>
-      <div class="sidefoot"><div class="callout info tiny" style="margin-bottom:10px"><b>Prinsip utama:</b><br>Jangan mulai. Jika diserang, lindungi diri. Saat ancaman berhenti, kamu juga berhenti.</div></div>
+      <div class="brand"><img src="/icon.svg" width="36" height="36" alt="">AnakBerani</div>
+      <p class="tagline">Berani Aman, Lawan Bully</p>
+      ${modeChooser()}
+      <nav class="navlist" aria-label="Menu utama">${currentNavs().map(([id,icon,label])=>
+        `<button type="button" class="navbtn ${S.page===id?'active':''}" ${S.page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="ico" aria-hidden="true">${icon}</span>${label}</button>`
+      ).join('')}</nav>
     </aside>`;
   };
 
@@ -56,6 +43,21 @@
   };
 
   window.layout=function(content,title='Beranda'){
-    document.getElementById('app').innerHTML=`<div class="shell">${sidebar()}<section class="main"><div class="accountbar"><strong>${esc(A.child.name)}</strong><button class="btn btn-outline" onclick="chooseChildren()">Ganti / tambah profil</button><button class="btn btn-outline" onclick="logout()">Keluar</button></div><div class="mobile-mode-wrap">${modeChooser(false)}</div><div class="topbar"><div class="breadcrumb">AnakBerani / ${title}</div><div style="display:flex;gap:8px"><span class="statuschip mode-status ${S.mode}">${S.mode==='parent'?'👨‍👩‍👦 Mode Orang Tua':'👦 Mode Anak'}</span><span class="statuschip">🔥 ${S.streak} hari</span></div></div><main class="page">${content}</main></section>${mobilebar()}</div>`;
+    const name=esc(A.child.name);
+    document.getElementById('app').innerHTML=`<div class="shell">
+      ${sidebar()}
+      <div class="main">
+        <header class="dashboard-header">
+          <div class="dashboard-title"><img src="/icon.svg" width="34" height="34" alt=""><div><span>AnakBerani</span><strong>${esc(title)}</strong></div></div>
+          <details class="profile-menu">
+            <summary title="Menu profil"><span class="profile-initial" aria-hidden="true">${esc(Array.from(A.child.name.trim())[0]?.toUpperCase()||'A')}</span><span class="profile-name">${name}</span><span aria-hidden="true">⌄</span></summary>
+            <div class="profile-actions"><button type="button" onclick="chooseChildren()">Ganti / tambah profil</button><button type="button" onclick="logout()">Keluar</button></div>
+          </details>
+          <div class="mobile-mode-wrap">${modeChooser()}</div>
+        </header>
+        <main class="page">${content}</main>
+      </div>
+      ${mobilebar()}
+    </div>`;
   };
 })();
