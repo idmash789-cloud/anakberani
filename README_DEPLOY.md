@@ -1,6 +1,6 @@
 # Deployment AnakBerani
 
-**Berani Aman, Lawan Bully** · Worker `anakberani-next` · D1 `anakberani-next-db`.
+**Berani Aman, Lawan Bully** · Worker `anakberani` · D1 `anakberani-next-db`.
 
 
 ## Deploy pertama atau deploy ulang
@@ -27,12 +27,12 @@ npm run db:remote
 npm run deploy
 ```
 
-`npm run deploy` mengasumsikan `database_id` sudah benar dan migrasi sudah diterapkan. URL berasal dari output Wrangler, berbentuk `https://anakberani-next.<subdomain-akun>.workers.dev`.
+`npm run deploy` mengasumsikan `database_id` sudah benar dan migrasi sudah diterapkan. URL untuk akun id.mash adalah https://anakberani.techo.web.id.
 
 ## Pemeriksaan live sesudah deploy
 
-1. Buka URL Worker dan `/api/health`; pastikan HTTP 200 dan `ok: true`.
-2. Jalankan `npx wrangler tail anakberani-next --format json` selama pengujian. Jangan log password, cookie atau isi catatan anak.
+1. Buka domain aplikasi dan `/api/health`; pastikan HTTP 200 dan `ok: true`.
+2. Jalankan `npx wrangler tail anakberani --format json` selama pengujian. Jangan log password, cookie atau isi catatan anak.
 3. Daftar menggunakan akun pengujian milik Anda, buat dua profil dengan nama fiktif, dan uji login/logout/refresh.
 4. Simpan check-in dan catatan tanpa bukti; pastikan profil kedua tidak melihat data profil pertama.
 5. Lengkapi program hari pertama. Tombol harus nonaktif sebelum jawaban benar, seluruh misi, dan refleksi lengkap. Refresh, pilih kembali profil, dan periksa bahwa data bertahan.
@@ -52,7 +52,7 @@ npx wrangler d1 execute anakberani-next-db --remote --command "SELECT name FROM 
 
 ## Custom domain
 
-Setelah domain ditambahkan sebagai zone aktif pada akun Cloudflare yang sama, buka **Workers & Pages → anakberani-next → Settings → Domains & Routes → Add → Custom Domain**. Pilih domain/subdomain milik Anda. Cloudflare mengelola DNS dan sertifikat yang diperlukan untuk custom domain Worker.
+Setelah domain ditambahkan sebagai zone aktif pada akun Cloudflare yang sama, buka **Workers & Pages → anakberani → Settings → Domains & Routes → Add → Custom Domain**. Pilih domain/subdomain milik Anda. Cloudflare mengelola DNS dan sertifikat yang diperlukan untuk custom domain Worker.
 
 Untuk mengelola lewat konfigurasi, tambahkan setelah nama domain diketahui:
 

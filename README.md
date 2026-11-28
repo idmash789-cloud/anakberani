@@ -75,4 +75,4 @@ Untuk preview opsional: `npm run db:local` lalu `npm run dev`. **Localhost bukan
 
 ## Deploy dan domain
 
-Lihat [README_DEPLOY.md](README_DEPLOY.md). Worker: **anakberani-next**. D1: **anakberani-next-db**, binding **DB**.
+Lihat [README_DEPLOY.md](README_DEPLOY.md). Worker: **anakberani**. D1: **anakberani-next-db**, binding **DB**.

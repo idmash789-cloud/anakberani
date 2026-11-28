@@ -1,8 +1,8 @@
 (()=>{
-  const BUY_URL='https://anakberani.techo.web.id';
   const WA_NUMBER='6289691965404';
   const WA_TEXT='Halo Admin AnakBerani, saya minta bantuan untuk login/aktivasi akun AnakBerani. Email pembelian saya: ';
   const waUrl='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT);
+  const purchaseUrl='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo Admin AnakBerani, saya ingin membeli akses AnakBerani.');
   let errorTimer=null;
 
   function clearAuthError(){
@@ -81,7 +81,7 @@
         <button class="btn btn-primary btn-block" type="submit">${activating?'Aktifkan akun':'Masuk'}</button>
         <p class="auth-secondary">${activating?'Sudah punya akun? <button type="button" onclick="authPage()">Masuk</button>':'Sudah membeli? <button type="button" onclick="paidActivationPage()">Aktifkan akun</button>'}</p>
         <footer class="auth-links">
-          <a href="${BUY_URL}">Beli AnakBerani</a>
+          <a href="${purchaseUrl}" target="_blank" rel="noopener noreferrer">Beli AnakBerani</a>
           <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Bantuan WhatsApp</a>
         </footer>
       </form>

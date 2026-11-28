@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "anakberani-next",
+  "name": "anakberani",
   "main": "src/access-gate.js",
   "compatibility_date": "2026-10-02",
   "assets": {
@@ -16,14 +16,14 @@
     {
       "binding": "DB",
       "database_name": "anakberani-next-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "e2304b37-1190-4b07-a35a-8591cff0b553",
       "migrations_dir": "migrations"
     }
   ],
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "workers_dev": true,
+  "workers_dev": false,
   "observability": {
     "enabled": true
   }
